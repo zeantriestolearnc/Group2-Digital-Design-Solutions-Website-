@@ -5,8 +5,13 @@ export const siteConfig = {
   logoInitials: "G2",
   brand: {
     subtitle: "Computer Engineering Student Team",
+    audiences: [
+      "Pen-and-Paper Businesses",
+      "Portfolio Websites",
+      "Idea-Stage MVPs",
+    ],
     mission:
-      "We help pen-and-paper local businesses, international portfolio clients, and idea-stage founders turn manual workflows and ideas into clean, reliable digital tools—plus straightforward Computer System Servicing.",
+      "Clean digital tools for manual workflows, portfolio sites, and startup ideas—plus honest Computer System Servicing.",
   },
   nav: {
     ctaLabel: "Get in Touch",
@@ -15,7 +20,7 @@ export const siteConfig = {
     badge: "24-Hour Prototype Guarantee",
     title: "Working Prototype in Under 24 Hours of Project Booking",
     description:
-      "See a real, clickable version of your website or custom tool within 24 hours of booking—so you can review, refine, and move forward with confidence.",
+      "Review a live, clickable prototype within 24 hours of booking before committing further.",
     highlights: [
       "Direct engineer-to-client communication",
       "Built mobile-first for real-world use",
@@ -23,48 +28,77 @@ export const siteConfig = {
   },
   digitalServices: {
     title: "Digital Solutions",
-    subtitle: "Custom-built software without agency bloat.",
+    subtitle: "Custom software without agency bloat.",
+    images: [
+      {
+        src: "/pictures/softdev1.jpg",
+        tag: "Custom Web UI",
+        alt: "Custom web interface and software prototype in development",
+      },
+      {
+        src: "/pictures/softdev2.jpg",
+        tag: "Workflow Systems",
+        alt: "Team member building digital workflow solutions on laptop",
+      },
+    ],
     items: [
       {
         title: "Custom Software & Workflows",
         description:
-          "Replace manual notebooks and paper ledgers with simple, tailored web tools built around how your small business actually works.",
+          "Digitize paper notebooks and manual ledgers into simple daily tools.",
       },
       {
         title: "Personal & Business Websites",
         description:
-          "Clean, mobile-first websites for local businesses and international portfolio seekers who want a credible online presence.",
+          "Fast, mobile-first sites for local shops and international portfolios.",
       },
       {
         title: "Custom Tools & Startup MVPs",
         description:
-          "Fast, customizable web apps and prototypes for idea-stage founders with direct engineer-to-client communication.",
+          "Tailored web prototypes with direct engineer-to-client iteration.",
       },
     ],
   },
   hardwareServices: {
     title: "Computer System Servicing & Hardware",
-    subtitle: "Transparent maintenance, diagnostics, and part installation.",
+    subtitle: "Diagnostics, cleaning, software, and client-purchased installs.",
+    images: [
+      {
+        src: "/pictures/css1.jpg",
+        tag: "Diagnostics & Installs",
+        alt: "Computer system servicing diagnostic checkup and internal inspection",
+      },
+      {
+        src: "/pictures/css2.jpg",
+        tag: "Deep Cleaning",
+        alt: "PC cleaning, maintenance, and component care",
+      },
+      {
+        src: "/pictures/css3.jpg",
+        tag: "Testing & Setup",
+        alt: "Clean installation and testing of client-purchased hardware parts",
+      },
+    ],
     items: [
       {
         title: "PC Cleaning & Maintenance",
         description:
-          "Thorough dust removal, thermal paste refresh, and airflow checkups to keep desktops and laptops running cool.",
+          "Dust removal, thermal paste refresh, and cooling checkups.",
       },
       {
         title: "System Checkup & Diagnostics",
         description:
-          "Clear troubleshooting for slowdowns, storage health, OS errors, and hardware bottlenecks.",
+          "Pinpoint slowdowns, storage health, OS errors, and bottlenecks.",
       },
       {
         title: "Software Installation",
         description:
-          "Clean operating system setup, driver updates, and essential productivity software configuration.",
+          "Clean OS setup, drivers, and essential productivity tools.",
       },
       {
         title: "Client-Purchased Replacement Parts",
         description:
-          "Safe installation and testing of RAM, SSDs, power supplies, and other replacement parts you purchase.",
+          "Clean installation and testing of RAM, SSDs, and parts you buy.",
       },
     ],
   },

@@ -8,9 +8,165 @@
     background-color: #F3F6EE;
     color: #1B201C;
     scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #F3F6EE;
+    background-image:
+      radial-gradient(circle at center, rgba(156, 198, 75, 0.42) 1.35px, transparent 1.35px),
+      linear-gradient(
+        to right,
+        transparent 13.5px,
+        rgba(220, 227, 211, 0.65) 13.5px,
+        rgba(220, 227, 211, 0.65) 14.5px,
+        transparent 14.5px
+      ),
+      linear-gradient(
+        to bottom,
+        transparent 13.5px,
+        rgba(220, 227, 211, 0.65) 13.5px,
+        rgba(220, 227, 211, 0.65) 14.5px,
+        transparent 14.5px
+      );
+    background-size: 28px 28px;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer utilities {
+  .bg-dot-matrix {
+    background-image: radial-gradient(#DCE3D3 1.15px, transparent 1.15px);
+    background-size: 18px 18px;
+  }
+
+  .bg-dot-matrix-dark {
+    background-image: radial-gradient(rgba(156, 198, 75, 0.16) 1.15px, transparent 1.15px);
+    background-size: 18px 18px;
+  }
+
+  .bento-card {
+    background-color: #FAFBF8;
+    border: 1px solid #DCE3D3;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 2px 4px rgba(27, 32, 28, 0.04),
+      0 12px 28px -10px rgba(27, 32, 28, 0.09);
+  }
+
+  .bento-card-dark {
+    background-color: #1B201C;
+    border: 1px solid #262D27;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.08) inset,
+      0 4px 10px rgba(27, 32, 28, 0.16),
+      0 18px 34px -12px rgba(27, 32, 28, 0.34);
+  }
+
+  .tactile-pill {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.45) inset,
+      0 2px 6px rgba(27, 32, 28, 0.1);
+  }
+
+  .display-title {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .reveal-card {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 {
+    transition-delay: 80ms;
+  }
+
+  .reveal-delay-2 {
+    transition-delay: 160ms;
+  }
+
+  .reveal-delay-3 {
+    transition-delay: 240ms;
+  }
+
+  .tactile-card-interactive {
+    position: relative;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .tactile-card-interactive::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1.5px solid rgba(156, 198, 75, 0.72);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+
+  .tactile-card-interactive:hover {
+    transform: translateY(-2px);
+  }
+
+  .tactile-card-interactive:hover::after {
+    opacity: 1;
+  }
+
+  .animate-pop-in {
+    animation: pop-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-card,
+  .reveal-card.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-pop-in,
+  .animate-ping {
+    animation: none;
+  }
+
+  .tactile-card-interactive,
+  .tactile-card-interactive:hover,
+  .tactile-card-interactive::after {
+    transition: none;
+    transform: none;
   }
 }
